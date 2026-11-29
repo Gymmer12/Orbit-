@@ -26,7 +26,7 @@
 .social-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 17px}
 .accountbar{border:1px solid #314b9e;background:#0e1a54;border-radius:11px;padding:14px;margin-bottom:15px}.accountbar input{min-width:140px;flex:1}.accountbar .row{margin-top:8px}.directory{display:grid;gap:8px;max-height:390px;overflow:auto}.person{border:1px solid #304994;background:#111f5e;color:white;padding:12px;border-radius:8px;text-align:left;display:flex;justify-content:space-between}.person:hover{background:#203782}.person.active{border-color:#9fa9ff;background:#263d9b}.social-content{min-height:330px}.social-disabled{border:1px dashed #4459a4;padding:18px;border-radius:10px;color:#bfd0ef}.channel-note{color:#b7c7f4;margin:10px 0;font-size:12px}.social-actions{display:flex;gap:8px;flex-wrap:wrap}.dm-controls{display:flex;gap:7px}.hide{display:none!important}
 @media(max-width:650px){.social-content{min-height:230px}.accountbar .row{flex-direction:column;align-items:stretch}}
-</style><link rel="stylesheet" href="orbit-classic.css">
+.orbit-unread{margin-left:auto;background:#d42e55;color:white;border-radius:12px;padding:2px 7px;font-size:11px}.orbit-unread[hidden]{display:none}.orbit-edit{margin-left:8px;font-size:12px}.orbit-history{padding:20px;max-width:850px;margin:auto}.orbit-history article{padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:9px;white-space:pre-wrap}</style><link rel="stylesheet" href="orbit-classic.css">
 <link rel="stylesheet" href="orbit-community.css">
 <link rel="stylesheet" href="orbit-studio.css">
 <link rel="stylesheet" href="orbit-palette.css">
@@ -146,7 +146,7 @@
 <button class="navlink" data-social="announcements" type="button"><span class="glyph">📣</span> Announcements</button>
 <button class="navlink" id="dmToggle" data-social="dm" aria-expanded="false" aria-controls="dmDirectory" type="button"><span class="glyph">✉</span> Direct Messages <span class="chevron">▾</span></button>
 <div class="sidebar-dm-list" id="dmDirectory" hidden><div class="sidebar-dm-list-head">Approved members</div><div id="peopleList" role="list"></div></div>
-<div class="navheading">ARCADE</div>
+<button class="navlink" id="updatesNav" type="button"><span class="glyph">↻</span> Update History</button><div class="navheading">ARCADE</div>
 <button class="navlink" id="gamesNav" type="button"><span class="glyph">✦</span> Games <span class="arcade-nav-label">16</span></button>
 <button class="navlink" id="leaderboardNav" type="button"><span class="glyph">♛</span> Leaderboard</button>
 <div class="arcade-nav-balance" id="sidebarCosmos" title="Free game tokens">✦ <span id="sidebarCosmosCount">0</span> Cosmos</div>
@@ -160,7 +160,108 @@
 <button type="button" id="sidebarBackdrop" class="mobile-sidebar-backdrop" aria-label="Close navigation menu" hidden></button>
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
-<section class="view" id="home" aria-label="ORBIT + homepage">
+<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28</strong>
+Messaging &amp; Updates: edit sent chat and direct messages, unread counters across devices, and update history.</article><article><strong>2026-11-27</strong>
+Add ORBIT + web app manifest using the original Orbit logo</article><article><strong>2026-11-27</strong>
+Use official Orbit logo for iPhone Home Screen and add standalone web app metadata</article><article><strong>2026-11-27</strong>
+Prevent Safari input auto-zoom on touch devices in portrait and landscape</article><article><strong>2026-11-27</strong>
+Close mobile navigation on any outside tap without activating underlying content</article><article><strong>2026-11-27</strong>
+Fix hidden mobile sidebar backdrop and prevent Safari auto-zoom on text inputs</article><article><strong>2026-11-27</strong>
+Always dismiss sidebar backdrop when navigating to Chat or Direct Messages</article><article><strong>2026-11-27</strong>
+Style accessible native mobile DM selector above conversations</article><article><strong>2026-11-27</strong>
+Give mobile Direct Messages an in-chat recipient picker and stop the sidebar obscuring conversations</article><article><strong>2026-11-27</strong>
+Keep selected Direct Messages visible and prevent stale message refreshes on mobile</article><article><strong>2026-11-27</strong>
+Show dismissible mobile sidebar backdrop and keep navigation scrollable</article><article><strong>2026-11-27</strong>
+Allow mobile sidebar outside-tap dismissal and consistently reveal selected Direct Message</article><article><strong>2026-11-27</strong>
+Increase mobile Direct Messages tap targets and enable smooth member-list scrolling</article><article><strong>2026-11-27</strong>
+Fix mobile Direct Messages dropdown: keep sidebar open for member selection</article><article><strong>2026-11-23</strong>
+Document per-member Orbit Home wallpapers, color tint, motion settings and clickable refresh logo</article><article><strong>2026-11-23</strong>
+Let original Orbit backdrop gently drift while honoring reduced motion</article><article><strong>2026-11-23</strong>
+Animate Orbit home stars and planets with accessible reduced motion; style per-member home editor</article><article><strong>2026-11-23</strong>
+Save personalized homepage art, tint strength, colors and motion per member</article><article><strong>2026-11-23</strong>
+Add home-refresh brand button and personal background tint, themes and moving planets</article><article><strong>2026-11-23</strong>
+Add per-member homepage background, custom tint, strength, and animation settings</article><article><strong>2026-11-23</strong>
+Give messaging screens a single title and reclaim vertical conversation space</article><article><strong>2026-11-23</strong>
+Remove duplicate Chat, Announcements and Direct Messages headers and consolidate online status in top bar</article><article><strong>2026-11-23</strong>
+Document opt-in-only Arcade rankings for member privacy</article><article><strong>2026-11-23</strong>
+Style member leaderboard privacy opt-in shortcut</article><article><strong>2026-11-23</strong>
+Link leaderboard privacy controls to Settings, with clearer empty state</article><article><strong>2026-11-23</strong>
+Save per-member leaderboard opt-in alongside public profile settings</article><article><strong>2026-11-23</strong>
+Give every member an opt-in leaderboard visibility switch in Settings</article><article><strong>2026-11-23</strong>
+Make Arcade leaderboard nicknames and scores opt-in per approved member</article><article><strong>2026-11-23</strong>
+Document leaderboard, fullscreen arcade, free Studio and no Cosmos earning caps</article><article><strong>2026-11-23</strong>
+Expose awaited leaderboard loading for reliable UI verification</article><article><strong>2026-11-23</strong>
+Open any game automatically full screen; add exit, Escape key and browser fullscreen support</article><article><strong>2026-11-23</strong>
+Upgrade Tetris to Alan-like purple full-height board, hold queue, ghost piece and no Cosmos cap</article><article><strong>2026-11-23</strong>
+Wire leaderboards into sidebar, homepage, login and account cleanup</article><article><strong>2026-11-23</strong>
+Implement filtered, nickname-only Cosmos and per-game leaderboards for approved members</article><article><strong>2026-11-23</strong>
+Add Alan-inspired retro cartridges, purple full-screen games, styled Tetris HUD and member leaderboard</article><article><strong>2026-11-23</strong>
+Correct full-screen Tetris Hold/board/Next layout nesting</article><article><strong>2026-11-23</strong>
+Restore Arcade leaderboard and create full-screen game shell with Alan-style Tetris HUD</article><article><strong>2026-11-23</strong>
+Correct leaderboard PL/pgSQL variable declarations</article><article><strong>2026-11-23</strong>
+Remove earned Cosmos caps and add approved-member ranked game leaderboard RPC</article><article><strong>2026-11-23</strong>
+Allow arcade keyboard controls after clicking Start without moving focus</article><article><strong>2026-11-23</strong>
+Document Cosmos migration and 16 originally implemented arcade games</article><article><strong>2026-11-23</strong>
+Add touch keypads for Sudoku and Word Guess and compact all-game score panel</article><article><strong>2026-11-23</strong>
+Finish Cosmos rename on Arcade wallet heading</article><article><strong>2026-11-23</strong>
+Connect all 16 playable arcade games to Cosmos, saved scores and touch controls</article><article><strong>2026-11-23</strong>
+Build 13 independent, playable arcade and puzzle cartridges to complete ORBIT + 16-game library</article><article><strong>2026-11-23</strong>
+Fit 2048 thumbnail text inside arcade tile across screen sizes</article><article><strong>2026-11-23</strong>
+Remove outdated ORBIT + messaging-only bottom footer</article><article><strong>2026-11-23</strong>
+Official Cosmos UI rename and expand Arcade to Alan-inspired 16 game cartridges</article><article><strong>2026-11-23</strong>
+Migrate Stardust balances to Cosmos and enable 16 approved original arcade games</article><article><strong>2026-11-23</strong>
+Document ORBIT + Tetris, Snake, Flappy Bird, capped Stardust and home announcements</article><article><strong>2026-11-23</strong>
+Prevent duplicate game starts while awarding Stardust and safely finish account-owned rounds</article><article><strong>2026-11-23</strong>
+Fix PostgreSQL LEAST/GREATEST expressions in score reward calculations</article><article><strong>2026-11-23</strong>
+Wire Games sidebar, account-aware Stardust Arcade and live homepage announcements</article><article><strong>2026-11-23</strong>
+Implement original Tetris, Snake and Flappy Bird canvas games with session-based Stardust rewards</article><article><strong>2026-11-23</strong>
+Style responsive ORBIT Arcade and homepage staff announcement cards</article><article><strong>2026-11-23</strong>
+Replace homepage promo with real announcement cards and restore three-game Arcade with Stardust wallet</article><article><strong>2026-11-23</strong>
+Correct Postgres elapsed-time calculation syntax in Arcade reward function</article><article><strong>2026-11-23</strong>
+Add secure-score session RPCs and capped nonredeemable Stardust reward currency</article><article><strong>2026-11-23</strong>
+Document Alan-inspired status Settings, account privacy and enlarged Orbit+ wordmark</article><article><strong>2026-11-23</strong>
+Reuse presence-aware logout flow from account Settings</article><article><strong>2026-11-23</strong>
+Reflect administrator and moderator role accurately in member Settings</article><article><strong>2026-11-23</strong>
+Honor invisible presence across heartbeat refresh and display staff roles in Settings</article><article><strong>2026-11-23</strong>
+Make Invisible status remove online presence and prevent future heartbeats</article><article><strong>2026-11-23</strong>
+Display each approved member's selected avatar background color</article><article><strong>2026-11-23</strong>
+Use saved member avatar background colors across Chat, Studio and profiles</article><article><strong>2026-11-23</strong>
+Connect member Settings and real presence to chat, profiles, login and sidebar</article><article><strong>2026-11-23</strong>
+Implement saved member status, bio, account Settings, public profiles, notifications and password controls</article><article><strong>2026-11-23</strong>
+Style full Discord-like member Settings, presence options and member profile cards</article><article><strong>2026-11-23</strong>
+Add dedicated Alan-inspired member settings and public profile preview UI</article><article><strong>2026-11-23</strong>
+Enlarge metallic ORBIT+ plus to match the wordmark letter height</article><article><strong>2026-11-23</strong>
+Add private member preferences and public profile status, bio and avatar color</article><article><strong>2026-11-23</strong>
+Style ORBIT+ wordmark plus with matching glossy blue-lavender gradient</article><article><strong>2026-11-23</strong>
+Improve homepage logo scale and alignment across desktop and mobile</article><article><strong>2026-11-23</strong>
+Fix duplicated ORBIT+ homepage logo and simplify hero branding</article><article><strong>2026-11-23</strong>
+Document full-site free custom palettes and six-swatch color picker</article><article><strong>2026-11-23</strong>
+Warn about low text contrast on all backgrounds, including sidebar</article><article><strong>2026-11-23</strong>
+Theme administrator approvals too and keep home-theme gradients with custom website palettes</article><article><strong>2026-11-23</strong>
+Apply personal palette to admin windows and prevent overlapping color saves</article><article><strong>2026-11-23</strong>
+Load full ORBIT + custom website palette stylesheet after all other themes</article><article><strong>2026-11-23</strong>
+Apply custom colors throughout Orbit+ and style clickable color swatches with live preview</article><article><strong>2026-11-23</strong>
+Add native color pickers, instant full-site previews, presets, contrast tips, save/undo/reset</article><article><strong>2026-11-23</strong>
+Add full-site six-color picker, presets, live preview and saved-palette controls to Orbit Studio</article><article><strong>2026-11-23</strong>
+Persist safe custom whole-site color palettes for each approved member</article><article><strong>2026-11-23</strong>
+Document free Orbit Studio themes, avatar photos, admin visibility and privacy</article><article><strong>2026-11-23</strong>
+Make the user's avatar open free Orbit Studio customization</article><article><strong>2026-11-23</strong>
+Add subtle animated Orbit avatar rings and accessible profile styling</article><article><strong>2026-11-23</strong>
+Keep private first name out of displayed public profile name</article><article><strong>2026-11-23</strong>
+Show actual public nickname in sidebar and Studio profile preview</article><article><strong>2026-11-23</strong>
+Wire Orbit Studio into login, homepage, chat profile photos, rings and display fonts</article><article><strong>2026-11-23</strong>
+Add high-fidelity Orbit home themes, Studio gallery, profile rings and name fonts</article><article><strong>2026-11-23</strong>
+Implement free Orbit Studio: avatar presets, private uploads, rings, fonts, and home themes</article><article><strong>2026-11-23</strong>
+Add free Orbit Studio and customizable space-themed homepage</article><article><strong>2026-11-23</strong>
+Add free Orbit Studio appearance settings and private member avatar bucket</article><article><strong>2026-11-23</strong>
+Document administrator bans, message input shortcuts, and profanity moderation</article><article><strong>2026-11-23</strong>
+Enforce banned-user screen and admin ban/unban; add rounded keyboard-friendly chat composer</article><article><strong>2026-11-23</strong>
+Style rounded chat input, send arrow and account-ban screens</article><article><strong>2026-11-23</strong>
+Add mobile-style chat composer and admin ban/unban interface</article><article><strong>2026-11-23</strong>
+Correct policy qualification so admins can ban non-admin members</article><article><strong>2026-11-23</strong>
+Add database-enforced language filter and admin ban/unban rules</article><article><strong>2026-11-23</strong>
+Document ORBIT + Chat, online status, staff announcements and moderator controls</article><article><strong>2026-11-23</strong>
+Keep chat panel at full viewport height and correctly hide announcement editor</article></div></section><section class="view" id="home" aria-label="ORBIT + homepage">
  <div class="home-cosmos-motion" aria-hidden="true">
   <span class="home-motion-stars home-motion-stars-back"></span>
   <span class="home-motion-stars home-motion-stars-front"></span>
@@ -786,8 +887,9 @@ window.addEventListener('resize',()=>{
  if(!window.matchMedia('(max-width: 650px)').matches)setSidebarOpen(false);
 });
 function activateView(viewId){
- if(!['home','studio','settings','text','games','leaderboard'].includes(viewId))return;
+ if(!['home','studio','settings','text','games','leaderboard','updates'].includes(viewId))return;
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===viewId));
+ $('updatesNav').classList.toggle('active',viewId==='updates');
  $('homeNav').classList.toggle('active',viewId==='home');
  $('studioNav').classList.toggle('active',viewId==='studio');
  $('settingsNav').classList.toggle('active',viewId==='settings');
@@ -798,7 +900,7 @@ function activateView(viewId){
   document.querySelectorAll('[data-social]').forEach(link=>link.classList.remove('active'));
   $('dmDirectory').hidden=true;
   $('dmToggle').setAttribute('aria-expanded','false');
-  $('pagetitle').textContent=viewId==='home'?'⌂ Home':viewId==='settings'?'⚙ Settings':viewId==='games'?'✦ Games':viewId==='leaderboard'?'♛ Leaderboard':'✦ Orbit Studio';
+  $('pagetitle').textContent=viewId==='updates'?'↻ Update History':viewId==='home'?'⌂ Home':viewId==='settings'?'⚙ Settings':viewId==='games'?'✦ Games':viewId==='leaderboard'?'♛ Leaderboard':'✦ Orbit Studio';
   $('topbarSubtitle').textContent='Stay in the Loop. Keep it simple.';
   $('topbarOnline').hidden=true;
   setSidebarOpen(false);
@@ -812,6 +914,26 @@ function openSettings(){activateView('settings');window.OrbitSettings?.load()}
 function openGames(){activateView('games');window.OrbitArcade?.open()}
 function openLeaderboard(){activateView('leaderboard');window.OrbitLeaderboard?.open()}
 $('homeNav').addEventListener('click',openHome);
+$('updatesNav').addEventListener('click',()=>activateView('updates'));
+let orbitUnread = {};
+function unreadBadge(el,n){if(!el)return;let b=el.querySelector('.orbit-unread');if(!b){b=document.createElement('span');b.className='orbit-unread';el.append(b)}b.hidden=!n;b.textContent=n||''}
+async function refreshUnread(){
+ if(!db||!user||!memberApproved)return;
+ const uid=user.id;const {data,error}=await db.rpc('orbit_unread_counts');
+ if(error||user?.id!==uid)return;
+ orbitUnread=Object.fromEntries((data||[]).map(x=>[x.channel,Number(x.unread)]));
+ for(const key of ['general','announcements'])unreadBadge(document.querySelector('[data-social="'+key+'"]'),orbitUnread[key]);
+ unreadBadge($('dmToggle'),Object.entries(orbitUnread).filter(([k])=>k.startsWith('dm:')&&!blocked.has(k.slice(3))).reduce((a,[k,n])=>a+n,0));
+ document.querySelectorAll('#peopleList [data-orbit-person]').forEach(el=>unreadBadge(el,orbitUnread['dm:'+el.dataset.orbitPerson]));
+}
+async function markOrbitRead(channel,rows,uid){
+ if(!rows?.length||!user||user.id!==uid||document.hidden||!$('text').classList.contains('active'))return;
+ if(channel!==(current==='dm'?'dm:'+selected:current))return;
+ const last_id=Math.max(...rows.map(x=>Number(x.id)));
+ const {error}=await db.from('orbit_read_state').upsert({user_id:uid,channel,last_id},{onConflict:'user_id,channel'});
+ if(!error)await refreshUnread();
+}
+
 $('homeCustomizeButton').addEventListener('click',customizeHome);
 $('orbitLogoHome').addEventListener('click',()=>window.location.reload());
 $('studioNav').addEventListener('click',openStudio);
@@ -904,7 +1026,9 @@ function renderMsgs(rows){
   else if(adminApproved&&m.sender_id===user?.id){const tag=document.createElement('span');tag.className='msgtime';tag.textContent='ADMIN';name.append(tag)}
   const time=document.createElement('span');time.className='msgtime';time.textContent=m.created_at?new Date(m.created_at).toLocaleString():'';
   name.append(time);
+  if(m.edited_at){const tag=document.createElement('span');tag.className='msgtime';tag.textContent='Edited';name.append(tag)}
   const body=document.createElement('div');body.className='msgbody';body.textContent=m.body||'';
+  if(m.sender_id===user?.id&&m.id!=null){const edit=document.createElement('button');edit.type='button';edit.className='announce-action orbit-edit';edit.textContent='Edit';const table=current==='dm'?'direct_messages':'general_messages';edit.onclick=async()=>{const value=prompt('Edit your message (Cancel to discard)',m.body);if(value===null||!value.trim()||value.trim()===m.body)return;const {data,error}=await db.from(table).update({body:value.trim()}).eq('id',m.id).eq('sender_id',user.id).select('id');if(error||!data?.length){alert(error?.message||'Message could not be edited.');return}await loadMessages()};name.append(edit)}
   inner.append(name,body);d.append(avatar,inner);box.append(d);
  });
  if(nearBottom)box.scrollTop=box.scrollHeight;
@@ -956,7 +1080,7 @@ function renderDirectory(){
   const av=document.createElement('span');av.className='memberAvatar';av.textContent=p.nickname.slice(0,1).toUpperCase();window.OrbitStudio?.decorateAvatar(av,p.id,p.nickname);
   const dot=document.createElement('span');dot.className='member-status-dot '+memberStatusKind(p,onlineNow(p.id));dot.title=window.OrbitSettings?.displayStatus(p,onlineNow(p.id))||'Offline';
   const label=document.createElement('span');label.className='person-name';label.textContent=p.nickname;window.OrbitStudio?.decorateName(label,p.id);
-  b.append(av,dot,label);
+  b.append(av,dot,label);b.dataset.orbitPerson=p.id;unreadBadge(b,orbitUnread['dm:'+p.id]);
   b.onclick=()=>{
    selected=p.id;
    dmListOpen=true;
@@ -1017,6 +1141,7 @@ async function refreshMemberRail(){
   appendRosterGroup(box,'OFFLINE',offline,false);
   $('memberCount').textContent=online.length+' online';
   renderDirectory();
+  await refreshUnread();
  }finally{memberRefreshBusy=false}
 }
 async function directory(){await refreshMemberRail()}
@@ -1072,6 +1197,7 @@ async function loadAnnouncements(){
   }
   feed.append(card);
  }
+ await markOrbitRead('announcements',data,user?.id);
 }
 function openAnnouncementEditor(item=null){
  if(!isStaff)return;
@@ -1110,12 +1236,13 @@ async function loadMessages(){
  // Never let that stale response replace the newly selected person's messages.
  const requestedChannel=current,requestedRecipient=selected,requestedUser=user.id;
  let q;
- if(requestedChannel==='general')q=db.from('general_messages').select('id,sender_id,nickname,body,created_at').order('created_at',{ascending:true}).limit(100);
- else q=db.from('direct_messages').select('id,sender_id,recipient_id,nickname,body,created_at').or('and(sender_id.eq.'+requestedUser+',recipient_id.eq.'+requestedRecipient+'),and(sender_id.eq.'+requestedRecipient+',recipient_id.eq.'+requestedUser+')').order('created_at',{ascending:true}).limit(100);
+ if(requestedChannel==='general')q=db.from('general_messages').select('id,sender_id,nickname,body,created_at,edited_at').order('id',{ascending:false}).limit(100);
+ else q=db.from('direct_messages').select('id,sender_id,recipient_id,nickname,body,created_at,edited_at').or('and(sender_id.eq.'+requestedUser+',recipient_id.eq.'+requestedRecipient+'),and(sender_id.eq.'+requestedRecipient+',recipient_id.eq.'+requestedUser+')').order('id',{ascending:false}).limit(100);
  const {data,error:e}=await q;
  if(current!==requestedChannel||selected!==requestedRecipient||user?.id!==requestedUser)return;
  if(e){note('Unable to load messages: '+e.message);return}
- renderMsgs(data||[]);
+ renderMsgs((data||[]).reverse());
+ await markOrbitRead(requestedChannel==='dm'?'dm:'+requestedRecipient:requestedChannel,data,requestedUser);
 }
 async function reload(){
  if(!db||!user||!memberApproved)return;
@@ -1250,6 +1377,7 @@ if(db){
     try{
       if(!document.hidden&&ticks%3===0)await touchPresence();
       await loadMessages();
+      await refreshUnread();
       await window.OrbitSettings?.pollNotifications();
       if(ticks%4===0&&$('home').classList.contains('active'))await loadHomeAnnouncements();
       if(ticks%2===0)await refreshMemberRail();
