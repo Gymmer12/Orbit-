@@ -41,6 +41,99 @@
 .dm-main-directory .dm-member-row .memberAvatar{box-sizing:border-box;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;aspect-ratio:1/1;flex:0 0 34px!important;border-radius:50%!important;display:grid;place-items:center}
 .dm-main-directory .dm-member-row .memberAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 </style>
+<style id="orbit-visual-refresh">
+/* ORBIT+ visual refresh — final presentation layer, no account or game logic. */
+:root{--refresh-bg:#080e24;--refresh-surface:#101a35;--refresh-raised:#162344;--refresh-line:#293b61;--refresh-muted:#a9badb;--refresh-accent:#9bbcff;--refresh-radius:14px}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+#appLayout{--refresh-bg:#080e24;--refresh-surface:#101a35;--refresh-raised:#162344;--refresh-line:#293b61;--refresh-muted:#a9badb;--refresh-accent:#9bbcff}
+#appLayout[data-site-palette=custom]{--refresh-bg:var(--oc-background);--refresh-surface:var(--oc-surface);--refresh-raised:var(--oc-soft);--refresh-line:var(--oc-border);--refresh-muted:var(--oc-muted);--refresh-accent:var(--oc-accent)}
+#appLayout:not([data-site-palette=custom]) .sidebar{background:linear-gradient(165deg,#14254e,#0b1531 67%);border-color:var(--refresh-line);box-shadow:3px 0 24px #0003}
+#appLayout .sidebar .identity{border-bottom-color:var(--refresh-line)}
+#appLayout .sidenav{padding:10px 9px 18px}
+#appLayout .navheading{font-size:10px;letter-spacing:.12em;margin:20px 11px 7px;color:var(--refresh-muted)}
+#appLayout .navlink{font-size:13px;min-height:38px;padding:9px 11px;border-radius:10px;gap:9px}
+#appLayout:not([data-site-palette=custom]) .navlink{color:#c7d5ee}
+#appLayout:not([data-site-palette=custom]) .navlink.active{background:#2a4276;border-color:#49649a;box-shadow:inset 3px 0 #9bbcff;color:white}
+#appLayout:not([data-site-palette=custom]) .navlink:hover{background:#203258}
+#appLayout:not([data-site-palette=custom]) .profile{background:#101c37;border-color:var(--refresh-line)}
+#appLayout .profile{padding:12px 10px;gap:10px}
+#appLayout .orbit-unread{font-weight:750;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+#appLayout:not([data-site-palette=custom]) .content{background:var(--refresh-bg);background-image:none}
+#appLayout .topbar{height:43px;border-bottom-color:var(--refresh-line);box-shadow:none}
+#appLayout:not([data-site-palette=custom]) .topbar{background:#101a35}
+#appLayout .topbar #pagetitle{font-size:15px;letter-spacing:-.02em}
+#appLayout .topbar #topbarSubtitle{color:var(--refresh-muted);font-size:12px}
+#text .messagefeed{padding:12px 0}
+#appLayout:not([data-site-palette=custom]) #text .social-content,#appLayout:not([data-site-palette=custom]) #text .messagefeed{background:var(--refresh-bg)}
+#text .msg{padding:12px 16px;gap:12px;border-top:0;border-bottom:1px solid color-mix(in srgb,var(--refresh-line) 55%,transparent)}
+#appLayout:not([data-site-palette=custom]) #text .msg:nth-child(even){background:transparent}
+#appLayout:not([data-site-palette=custom]) #text .msg:hover{background:#111d39}
+#text .msgname{font-size:13px;font-weight:700;line-height:1.45}
+#text .msgtime{font-size:11px;font-weight:400;color:var(--refresh-muted)}
+#text .msgbody{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#text .orbit-edit{border-radius:6px;padding:3px 8px;font-size:11px}
+#text .orbit-dm-receipt{margin-top:6px}
+#text .msg .bubbleavatar{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px}
+#appLayout:not([data-site-palette=custom]) #text .two>.card:last-child{background:#101a35;border-color:var(--refresh-line)}
+#text .memberItem{padding:8px 5px;border-radius:9px}
+#text .members-title{font-size:11px}
+#text #composer.chat-composer.hide,#text #dmActions.hide{display:none!important}
+#appLayout:not([data-site-palette=custom]) #text #composer.chat-composer{background:#101a35;border-color:var(--refresh-line);box-shadow:none}
+#appLayout:not([data-site-palette=custom]) #text .composer-shell{background:#172442;border-color:#40577c;box-shadow:none}
+#text .chat-composer .composer-shell{border-radius:14px}
+#text .chat-composer textarea#message{font-size:14px;line-height:22px}
+#text .dm-main-directory{padding:20px 16px;max-width:760px}
+#text .dm-directory-header strong{font-size:19px;letter-spacing:-.025em}
+#text .dm-main-directory h3{margin:24px 0 9px;font-size:11px;letter-spacing:.12em;color:var(--refresh-muted)}
+#text .dm-main-directory .dm-member-row{min-height:65px;padding:13px 15px;gap:12px;border-radius:12px;background:var(--refresh-surface);border-color:var(--refresh-line);color:inherit}
+#text .dm-main-directory .dm-member-row:hover{background:var(--refresh-raised);border-color:var(--refresh-accent)}
+#text .dm-member-row .dm-status{color:var(--refresh-muted)}
+#text[data-channel=dm] #dmConversationBar:not([hidden]){display:flex!important;flex-direction:row;align-items:center;background:var(--refresh-surface);border-color:var(--refresh-line)}
+#text #dmBack,#text #dmRefreshDirectory{background:var(--refresh-raised);border-color:var(--refresh-line);color:inherit;min-height:44px}
+#appLayout:not([data-site-palette=custom]) .announce-card{background:#14213e;border-color:#344b73;box-shadow:0 5px 18px #0002}
+#appLayout:not([data-site-palette=custom]) .announce-card.pinned{background:#1b2849;border-color:#778fc0}
+.announce-card{border-radius:14px;padding:20px!important}
+.announce-card h3{font-size:18px}
+.announce-card p{font-size:14px;line-height:1.65}
+#home .home-feature-card{border-radius:15px;padding:16px;transition:transform .18s,border-color .18s,box-shadow .18s}
+#home .home-feature-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0004}
+#home .home-announcements,#home .home-personalize-row{border-radius:16px}
+#home .home-quick-heading{letter-spacing:.06em}
+#home .home-feature-card b{font-size:14px}
+#home .home-feature-card small{line-height:1.5}
+#games .arcade-hero,#studio .studio-hero,#settings .settings-hero,#leaderboard .leaderboard-intro{border-radius:18px}
+#games .arcade-catalog{gap:18px}
+#studio .studio-section,#settings .settings-panel,#leaderboard .leaderboard-shell{border-radius:15px}
+#studio .studio-section-heading,#settings .settings-panel-heading{letter-spacing:-.02em}
+#updates .orbit-history{max-width:860px;padding:28px 20px 40px}
+#updates .orbit-history h2{font-size:28px;letter-spacing:-.04em;margin:0 0 6px}
+#updates .orbit-history>p{color:var(--refresh-muted);margin-bottom:22px}
+#updates .orbit-history article{background:var(--refresh-surface);border-color:var(--refresh-line);border-radius:12px;padding:15px 18px;margin:10px 0;line-height:1.6;overflow-wrap:anywhere}
+#updates .orbit-history article strong{display:block;font-size:11px;letter-spacing:.08em;color:var(--refresh-accent)}
+.gate-card{border-radius:22px!important;padding:clamp(20px,5vw,34px)!important}
+.gate-field input{min-height:46px;border-radius:10px}
+.gate-submit{min-height:46px;border-radius:11px}
+#adminPanel .approval-card{border-radius:18px}
+#adminPanel .moderator-console,#adminPanel .ban-console{border-radius:12px;padding:16px;margin:12px 0}
+#adminPanel .approval-btn{min-height:38px;border-radius:9px}
+#approvalNoticeSummary{padding:12px 14px;background:#17264b;border-radius:10px;border:1px solid #344b73}
+:where(button,a,input,textarea,select):focus-visible{outline:2px solid #9bbcff;outline-offset:3px}
+@media(max-width:650px){
+ #appLayout .navlink{min-height:44px;font-size:14px}
+ #appLayout .topbar #pagetitle{font-size:15px}
+ #text .msg{padding:11px 12px;gap:10px}
+ #text .dm-main-directory{padding:16px 12px}
+ #text .dm-directory-header strong{font-size:18px}
+ #text .dm-main-directory .dm-member-row{padding:12px}
+ #text .chat-composer textarea#message{font-size:16px!important}
+ #text #composer.chat-composer{padding-bottom:max(10px,env(safe-area-inset-bottom))!important}
+ #updates .orbit-history{padding:20px 14px 30px}
+ #updates .orbit-history h2{font-size:24px}
+ #adminPanel .admin-columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){#home .home-feature-card{transition:none}#home .home-feature-card:hover{transform:none}}
+
+</style>
 </head>
 <body>
 <div id="authGate" role="region" aria-label="ORBIT + account sign-in">
@@ -166,6 +259,7 @@
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
 <section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28 (ET)</strong>
+Visual refresh: refined navigation, readable chat, cleaner DM directory, improved announcements and update cards, consistent page corners, mobile spacing and login/approval presentation. Existing features and custom themes retained.</article><article><strong>2026-11-28 (ET)</strong>
 Added administrator approval notifications for pending applications, unread verification messages and unreviewed member reports, with a report review panel.</article><article><strong>2026-11-28 (ET)</strong>
 Added private direct-message read receipts (Sent and Read), refreshed automatically using account-synced conversation read status.</article><article><strong>2026-11-28 (ET)</strong>
 Polished the sign-in logo into one ORBIT + lockup and corrected circular avatars in the Direct Messages directory.</article><article><strong>2026-11-28</strong>
