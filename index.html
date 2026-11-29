@@ -26,7 +26,7 @@
 .social-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 17px}
 .accountbar{border:1px solid #314b9e;background:#0e1a54;border-radius:11px;padding:14px;margin-bottom:15px}.accountbar input{min-width:140px;flex:1}.accountbar .row{margin-top:8px}.directory{display:grid;gap:8px;max-height:390px;overflow:auto}.person{border:1px solid #304994;background:#111f5e;color:white;padding:12px;border-radius:8px;text-align:left;display:flex;justify-content:space-between}.person:hover{background:#203782}.person.active{border-color:#9fa9ff;background:#263d9b}.social-content{min-height:330px}.social-disabled{border:1px dashed #4459a4;padding:18px;border-radius:10px;color:#bfd0ef}.channel-note{color:#b7c7f4;margin:10px 0;font-size:12px}.social-actions{display:flex;gap:8px;flex-wrap:wrap}.dm-controls{display:flex;gap:7px}.hide{display:none!important}
 @media(max-width:650px){.social-content{min-height:230px}.accountbar .row{flex-direction:column;align-items:stretch}}
-.orbit-unread{margin-left:auto;background:#d42e55;color:white;border-radius:12px;padding:2px 7px;font-size:11px}.orbit-unread[hidden]{display:none}.orbit-edit{margin-left:8px;font-size:12px}.orbit-history{padding:20px;max-width:850px;margin:auto}.orbit-history article{padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:9px;white-space:pre-wrap}</style><link rel="stylesheet" href="orbit-classic.css">
+.orbit-unread{margin-left:auto;background:#d42e55;color:white;border-radius:12px;padding:2px 7px;font-size:11px}.orbit-unread[hidden]{display:none}.orbit-edit{margin-left:8px;font-size:12px}.orbit-history{padding:20px;max-width:850px;margin:auto}.orbit-history article{padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:9px;white-space:pre-wrap}#dmConversationBar{padding:10px 14px;border-bottom:1px solid var(--line)}#dmConversationBar[hidden]{display:none!important}#dmConversationBar:not([hidden]){display:flex!important;align-items:center;gap:10px}#dmBack,#dmRefreshDirectory{background:#172c65;border:1px solid #4966ae;color:var(--text);border-radius:9px;padding:10px 14px;font-size:16px}.dm-main-directory{padding:14px;width:100%;max-width:760px;margin:0 auto}.dm-directory-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.dm-main-directory h3{font-size:12px;letter-spacing:.09em;color:var(--muted);margin:22px 0 8px}.dm-main-directory .dm-member-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 12px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:#142252;color:var(--text);text-align:left;font-size:16px}.dm-member-row .person-name{flex:1}.dm-member-row .memberAvatar{flex-shrink:0}.dm-member-row .dm-status{font-size:12px;color:var(--muted)}.dm-main-directory .orbit-unread{margin-left:0}</style><link rel="stylesheet" href="orbit-classic.css">
 <link rel="stylesheet" href="orbit-community.css">
 <link rel="stylesheet" href="orbit-studio.css">
 <link rel="stylesheet" href="orbit-palette.css">
@@ -161,6 +161,7 @@
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
 <section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28</strong>
+Direct Messages: replaced the dropdown with a grouped online/offline member directory, individual unread badges, and a back-to-members button.</article><article><strong>2026-11-28</strong>
 Messaging &amp; Updates: edit sent chat and direct messages, unread counters across devices, and update history.</article><article><strong>2026-11-27</strong>
 Add ORBIT + web app manifest using the original Orbit logo</article><article><strong>2026-11-27</strong>
 Use official Orbit logo for iPhone Home Screen and add standalone web app metadata</article><article><strong>2026-11-27</strong>
@@ -561,14 +562,7 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
 <section class="view active" id="text" data-channel="general"><div class="pane">
 <div id="accountBox" class="accountbar"><div class="row"><strong id="sessionStatus">Account connected to ORBIT +</strong><button class="control secondary hide" id="signout">Sign out</button></div><div id="authFields"><div class="row"><input class="field" style="max-width:220px" id="authNickname" maxlength="24" placeholder="Public nickname" aria-label="Public nickname"><input class="field" style="max-width:240px" type="email" id="authEmail" placeholder="School email (e.g. 24jamesh@tesdk12.net)" aria-label="School email address" inputmode="email" autocomplete="email"><input class="field" style="max-width:200px" type="password" id="authPassword" placeholder="Password" aria-label="Account password"></div><div class="row"><button class="control" id="signup">Register</button><button class="control secondary" id="signin">Log in</button></div></div><div id="authStatus" class="channel-note" aria-live="polite">ORBIT + registration uses @tesdk12.net school email addresses. Use a new password, not your school login password. Your email stays private.</div></div>
 <div class="two"><div class="card social-content">
-<div id="dmConversationBar" class="dm-conversation-bar" hidden>
-  <label for="dmConversationSelect">Direct Messages</label>
-  <div class="dm-conversation-controls">
-   <select id="dmConversationSelect" aria-label="Choose a person to message"><option value="">Choose a person to message…</option></select>
-   <button type="button" id="dmConversationRefresh" aria-label="Refresh members" title="Refresh members">↻</button>
-  </div>
-  <p id="dmConversationHint" role="status" aria-live="polite">Choose someone to open your conversation.</p>
-</div>
+<div id="dmConversationBar" hidden><button id="dmBack" type="button">← All members</button></div>
 <div id="announcementsFeed" aria-live="polite"></div>
 <div id="announcementsActions"><div class="row" style="justify-content:space-between"><strong>Staff announcements</strong><button class="announce-action" id="announcementNew" type="button">+ New announcement</button></div>
 <div class="announce-fields" id="announcementEditor" hidden>
@@ -924,7 +918,7 @@ async function refreshUnread(){
  orbitUnread=Object.fromEntries((data||[]).map(x=>[x.channel,Number(x.unread)]));
  for(const key of ['general','announcements'])unreadBadge(document.querySelector('[data-social="'+key+'"]'),orbitUnread[key]);
  unreadBadge($('dmToggle'),Object.entries(orbitUnread).filter(([k])=>k.startsWith('dm:')&&!blocked.has(k.slice(3))).reduce((a,[k,n])=>a+n,0));
- document.querySelectorAll('#peopleList [data-orbit-person]').forEach(el=>unreadBadge(el,orbitUnread['dm:'+el.dataset.orbitPerson]));
+ document.querySelectorAll('#peopleList [data-orbit-person], .dm-main-directory [data-orbit-person]').forEach(el=>unreadBadge(el,orbitUnread['dm:'+el.dataset.orbitPerson]));
 }
 async function markOrbitRead(channel,rows,uid){
  if(!rows?.length||!user||user.id!==uid||document.hidden||!$('text').classList.contains('active'))return;
@@ -955,7 +949,7 @@ function openSocial(channel,recipientId=null){
  if(!['general','announcements','dm'].includes(channel))channel='general';
  const wasDm=current==='dm';
  const recipientChanged=channel==='dm'&&!!recipientId&&(!wasDm||selected!==recipientId);
- if(recipientId)selected=recipientId;
+ if(channel==='dm')selected=recipientId||null;
  current=channel;
  if(recipientChanged){
   $('messages').scrollTop=0;
@@ -966,7 +960,7 @@ function openSocial(channel,recipientId=null){
  $('dmDirectory').hidden=!dmListOpen;
  $('dmToggle').setAttribute('aria-expanded',String(dmListOpen));
  $('text').dataset.channel=channel;
- $('dmConversationBar').hidden=channel!=='dm';
+ $('dmConversationBar').hidden=channel!=='dm'||!selected;
  document.querySelectorAll('[data-social]').forEach(b=>b.classList.toggle('active',b.dataset.social===channel));
  const target=memberRoster.find(p=>p.id===selected);
  const label=channel==='dm'?(target?'✉ '+target.nickname:'✉ Direct Messages'):channel==='announcements'?'📣 Announcements':'# Chat';
@@ -977,7 +971,7 @@ function openSocial(channel,recipientId=null){
  $('sidebarChannelText').textContent=channel==='dm'?'Choose a member to start a private chat.':channel==='announcements'?'Only staff can create and edit announcements.':'Everyone approved can read and send messages.';
  $('message').placeholder=channel==='dm'?'Message this person...':'Type a message...';
  show('dmActions',channel==='dm'&&!!selected);
- show('composer',channel!=='announcements');
+ show('composer',channel!=='announcements'&&(channel!=='dm'||!!selected));
  $('announcementsActions').classList.toggle('staff-visible',channel==='announcements'&&isStaff);
  $('poststatus').textContent='';
  updateComposer();
@@ -990,27 +984,7 @@ function openSocial(channel,recipientId=null){
  if(channel==='announcements')loadAnnouncements();
  else loadMessages();
 }
-$('dmConversationSelect').addEventListener('change',event=>{
- const recipientId=event.target.value;
- if(recipientId)openSocial('dm',recipientId);
- else{
-  selected=null;
-  openSocial('dm');
- }
-});
-$('dmConversationRefresh').addEventListener('click',async()=>{
- const button=$('dmConversationRefresh');
- button.disabled=true;
- $('dmConversationHint').textContent='Refreshing member list…';
- try{
-  await refreshMemberRail();
-  renderDirectory();
- }catch(e){
-  $('dmConversationHint').textContent='Could not refresh members. Please try again.';
- }finally{
-  button.disabled=false;
- }
-});
+$('dmBack').addEventListener('click',()=>openSocial('dm'));
 document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>openSocial(b.dataset.social)));
 function note(message){const box=$('messages');box.replaceChildren();let p=document.createElement('p');p.className='social-disabled';p.textContent=message;box.append(p)}
 function renderMsgs(rows){
@@ -1054,26 +1028,11 @@ async function touchPresence(){
  if(e)console.warn('Presence update did not succeed',e.message);
 }
 function renderDirectory(){
- const list=$('peopleList'),picker=$('dmConversationSelect');
- if(!list||!picker)return;
+ const list=$('peopleList');
+ if(!list)return;
  list.replaceChildren();
  const targets=memberRoster.filter(p=>p.id!==user?.id&&!blocked.has(p.id)).sort((a,b)=>Number(onlineNow(b.id))-Number(onlineNow(a.id))||a.nickname.localeCompare(b.nickname));
- // The mobile selector duplicates the *same approved, nonblocked* members as
- // the sidebar directory, so a phone user can reach their DMs either way.
- picker.replaceChildren();
- const placeholder=document.createElement('option');
- placeholder.value='';
- placeholder.textContent=targets.length?'Choose a person to message…':(!memberApproved?'Sign in to view members':'No other members available — tap ↻');
- picker.append(placeholder);
- for(const person of targets){
-  const option=document.createElement('option');
-  option.value=person.id;
-  option.textContent=person.nickname+(onlineNow(person.id)?' • online':'');
-  picker.append(option);
- }
- picker.value=targets.some(person=>person.id===selected)?selected:'';
- const selectedMember=targets.find(person=>person.id===selected);
- $('dmConversationHint').textContent=selectedMember?'Talking with '+selectedMember.nickname:targets.length?'Select a member above to view your private messages.':'No available members yet. Tap ↻ to check again.';
+ if(current==='dm'&&!selected&&$('text').classList.contains('active'))renderMainDMDirectory(targets);
  if(!targets.length){const p=document.createElement('p');p.className='notice';p.textContent='No other approved members yet.';list.append(p);return}
  targets.forEach(p=>{
   const b=document.createElement('button');b.type='button';b.className='person'+(selected===p.id?' active':'');
@@ -1082,13 +1041,36 @@ function renderDirectory(){
   const label=document.createElement('span');label.className='person-name';label.textContent=p.nickname;window.OrbitStudio?.decorateName(label,p.id);
   b.append(av,dot,label);b.dataset.orbitPerson=p.id;unreadBadge(b,orbitUnread['dm:'+p.id]);
   b.onclick=()=>{
-   selected=p.id;
    dmListOpen=true;
    openSocial('dm',p.id);
    if(window.matchMedia('(max-width: 650px)').matches)setSidebarOpen(false);
   };
   list.append(b);
  });
+}
+function renderMainDMDirectory(targets){
+ if(current!=='dm'||selected||!$('text').classList.contains('active'))return;
+ const box=$('messages'),scroll=box.scrollTop;
+ const root=document.createElement('div');root.className='dm-main-directory';
+ const head=document.createElement('div');head.className='dm-directory-header';
+ const heading=document.createElement('strong');heading.textContent='Choose a member';
+ const refresh=document.createElement('button');refresh.id='dmRefreshDirectory';refresh.type='button';refresh.textContent='↻';refresh.setAttribute('aria-label','Refresh members');
+ refresh.onclick=async()=>{refresh.disabled=true;try{await refreshMemberRail()}finally{refresh.disabled=false}};
+ head.append(heading,refresh);root.append(head);
+ for(const online of [true,false]){
+  const people=targets.filter(p=>onlineNow(p.id)===online);
+  const h=document.createElement('h3');h.textContent=(online?'ONLINE':'OFFLINE')+' — '+people.length;root.append(h);
+  if(!people.length){const empty=document.createElement('p');empty.className='notice';empty.textContent=online?'No members online.':'No offline members.';root.append(empty)}
+  for(const p of people){
+   const btn=document.createElement('button');btn.type='button';btn.className='dm-member-row';btn.dataset.orbitPerson=p.id;
+   const av=document.createElement('span');av.className='memberAvatar';av.textContent=(p.nickname||'M').slice(0,1).toUpperCase();window.OrbitStudio?.decorateAvatar(av,p.id,p.nickname);
+   const dot=document.createElement('span');dot.className='member-status-dot '+memberStatusKind(p,online);
+   const name=document.createElement('span');name.className='person-name';name.textContent=p.nickname||'Member';window.OrbitStudio?.decorateName(name,p.id);
+   const status=document.createElement('span');status.className='dm-status';status.textContent=online?'Online':'Offline';
+   btn.append(av,dot,name,status);unreadBadge(btn,orbitUnread['dm:'+p.id]);btn.onclick=()=>openSocial('dm',p.id);root.append(btn);
+  }
+ }
+ box.replaceChildren(root);box.scrollTop=scroll;
 }
 function appendRosterGroup(box,label,rows,online){
  const group=document.createElement('h3');group.className='member-group';group.textContent=label+' — '+rows.length;box.append(group);
@@ -1231,7 +1213,7 @@ $('announcementSave').onclick=async()=>{
 async function loadMessages(){
  if(!db||!user||!memberApproved)return;
  if(current==='announcements'){await loadAnnouncements();return}
- if(current==='dm'&&!selected){note('Choose a member above to see your private conversation.');return}
+ if(current==='dm'&&!selected){renderDirectory();return}
  // A previous chat request may finish after a different conversation is opened.
  // Never let that stale response replace the newly selected person's messages.
  const requestedChannel=current,requestedRecipient=selected,requestedUser=user.id;
