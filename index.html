@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="orbit-arcade.css">
 <link rel="stylesheet" href="orbit-arcade-v2.css">
 <link rel="stylesheet" href="orbit-chat-cleanup.css">
-<link rel="stylesheet" href="orbit-home-custom.css"><style>
+<link rel="stylesheet" href="orbit-home-custom.css"><style>.orbit-dm-receipt{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}.orbit-dm-receipt.is-read{color:#8dc8ff;font-weight:600}</style><style>
 .gate-logo-lockup{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:0 auto 12px;font-size:clamp(28px,7vw,44px);font-weight:800;line-height:1;color:#c8d7ff}
 .gate-logo-lockup .gate-logo{width:min(230px,calc(100% - 38px));height:auto;max-height:90px;object-fit:contain;margin:0;flex:0 1 auto}
 .gate-logo-lockup>span{flex:none}
@@ -166,6 +166,7 @@
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
 <section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28 (ET)</strong>
+Added private direct-message read receipts (Sent and Read), refreshed automatically using account-synced conversation read status.</article><article><strong>2026-11-28 (ET)</strong>
 Polished the sign-in logo into one ORBIT + lockup and corrected circular avatars in the Direct Messages directory.</article><article><strong>2026-11-28</strong>
 Direct Messages: replaced the dropdown with a grouped online/offline member directory, individual unread badges, and a back-to-members button.</article><article><strong>2026-11-28</strong>
 Messaging &amp; Updates: edit sent chat and direct messages, unread counters across devices, and update history.</article><article><strong>2026-11-27</strong>
@@ -993,7 +994,7 @@ function openSocial(channel,recipientId=null){
 $('dmBack').addEventListener('click',()=>openSocial('dm'));
 document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>openSocial(b.dataset.social)));
 function note(message){const box=$('messages');box.replaceChildren();let p=document.createElement('p');p.className='social-disabled';p.textContent=message;box.append(p)}
-function renderMsgs(rows){
+function renderMsgs(rows,receipt=null){
  const box=$('messages'),nearBottom=box.scrollHeight-box.clientHeight-box.scrollTop<110;
  box.replaceChildren();
  if(!rows.length){note(current==='dm'?'No direct messages yet. Say hello!':'No messages yet. Start the conversation.');return}
@@ -1009,7 +1010,12 @@ function renderMsgs(rows){
   if(m.edited_at){const tag=document.createElement('span');tag.className='msgtime';tag.textContent='Edited';name.append(tag)}
   const body=document.createElement('div');body.className='msgbody';body.textContent=m.body||'';
   if(m.sender_id===user?.id&&m.id!=null){const edit=document.createElement('button');edit.type='button';edit.className='announce-action orbit-edit';edit.textContent='Edit';const table=current==='dm'?'direct_messages':'general_messages';edit.onclick=async()=>{const value=prompt('Edit your message (Cancel to discard)',m.body);if(value===null||!value.trim()||value.trim()===m.body)return;const {data,error}=await db.from(table).update({body:value.trim()}).eq('id',m.id).eq('sender_id',user.id).select('id');if(error||!data?.length){alert(error?.message||'Message could not be edited.');return}await loadMessages()};name.append(edit)}
-  inner.append(name,body);d.append(avatar,inner);box.append(d);
+  inner.append(name,body);
+  if(current==='dm'&&m.sender_id===user?.id&&receipt!==null){
+   const read=Number(m.id)<=receipt;
+   const label=document.createElement('div');label.className='orbit-dm-receipt'+(read?' is-read':'');label.textContent=read?'✓✓ Read':'✓ Sent';label.title=read?'Recipient opened this conversation and marked it read':'No read receipt received yet';inner.append(label);
+  }
+  d.append(avatar,inner);box.append(d);
  });
  if(nearBottom)box.scrollTop=box.scrollHeight;
 }
@@ -1229,7 +1235,13 @@ async function loadMessages(){
  const {data,error:e}=await q;
  if(current!==requestedChannel||selected!==requestedRecipient||user?.id!==requestedUser)return;
  if(e){note('Unable to load messages: '+e.message);return}
- renderMsgs((data||[]).reverse());
+ let receipt=null;
+ if(requestedChannel==='dm'){
+  const result=await db.from('orbit_read_state').select('last_id').eq('user_id',requestedRecipient).eq('channel','dm:'+requestedUser).maybeSingle();
+  if(current!==requestedChannel||selected!==requestedRecipient||user?.id!==requestedUser)return;
+  if(!result.error)receipt=Number(result.data?.last_id||0);
+ }
+ renderMsgs((data||[]).reverse(),receipt);
  await markOrbitRead(requestedChannel==='dm'?'dm:'+requestedRecipient:requestedChannel,data,requestedUser);
 }
 async function reload(){
