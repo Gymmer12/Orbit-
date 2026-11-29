@@ -109,7 +109,7 @@
 <section class="approval-card" style="width:100%;max-width:none;max-height:none">
  <div class="approval-row" style="justify-content:space-between"><h2>ORBIT + Account Approvals</h2><button id="adminClose" class="approval-btn secondary">Close</button></div>
  <p>Review pending applicants and chat with each person privately. Approve only after you have verified their identity. Names and emails in an application are self-reported.</p>
-<section class="moderator-console" id="moderatorConsole"><h3>Announcement Moderators</h3>
+<div id="approvalNoticeSummary" role="status" style="margin:12px 0;color:var(--bright)"></div><section class="moderator-console" id="reportConsole"><h3>Member reports <span id="reportCount"></span></h3><p>Review reported concerns. Marking a report reviewed does not ban anyone or delete the report.</p><div id="adminReportList"></div></section><section class="moderator-console" id="moderatorConsole"><h3>Announcement Moderators</h3>
 <p>Only the administrator can assign moderators. Moderators can create and edit announcements, but cannot approve members or appoint other moderators.</p>
 <div class="mod-actions"><select id="moderatorPicker" aria-label="Select an approved member"><option value="">Choose an approved member</option></select><button class="approval-btn" id="moderatorGrant" type="button">Make Moderator</button></div>
 <div id="moderatorList"></div><p role="status" id="moderatorStatus"></p></section>
@@ -166,6 +166,7 @@
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
 <section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28 (ET)</strong>
+Added administrator approval notifications for pending applications, unread verification messages and unreviewed member reports, with a report review panel.</article><article><strong>2026-11-28 (ET)</strong>
 Added private direct-message read receipts (Sent and Read), refreshed automatically using account-synced conversation read status.</article><article><strong>2026-11-28 (ET)</strong>
 Polished the sign-in logo into one ORBIT + lockup and corrected circular avatars in the Direct Messages directory.</article><article><strong>2026-11-28</strong>
 Direct Messages: replaced the dropdown with a grouped online/offline member directory, individual unread badges, and a back-to-members button.</article><article><strong>2026-11-28</strong>
@@ -661,9 +662,15 @@ function fillVerification(target,rows){
 }
 async function showVerificationChat(target,applicantId){
  if(!db||!user)return;
- const {data,error}=await db.from('orbit_verification_messages').select('id,applicant_id,sender_id,body,created_at').eq('applicant_id',applicantId).order('created_at',{ascending:true}).limit(100);
+ const {data,error}=await db.from('orbit_verification_messages').select('id,applicant_id,sender_id,body,created_at').eq('applicant_id',applicantId).order('id',{ascending:false}).limit(100);
  if(error){safeText(target,'Unable to read verification messages.');return}
- fillVerification(target,data||[]);
+ if(target==='adminMessages'&&(reviewApplicant!==applicantId||!adminApproved||$('adminPanel').hidden))return;
+ fillVerification(target,(data||[]).reverse());
+ if(target==='adminMessages'&&!document.hidden&&data?.length){
+  const last_id=Math.max(...data.map(x=>Number(x.id)));
+  await db.from('orbit_admin_verification_reads').upsert({admin_id:user.id,applicant_id:applicantId,last_id},{onConflict:'admin_id,applicant_id'});
+  await refreshApprovalNotifications();
+ }
 }
 async function sendVerification(applicantId,body,target,field){
  if(!db||!user||!applicantId||!body.trim())return;
@@ -672,6 +679,38 @@ async function sendVerification(applicantId,body,target,field){
  $(field).value='';
  await showVerificationChat(adminApproved&&target==='adminFeedback'?'adminMessages':'applicantMessages',applicantId);
  safeText(target,'Message sent.');
+}
+let approvalUnread={};
+async function refreshApprovalNotifications(){
+ if(!db||!user||!adminApproved){unreadBadge($('adminButton'),0);approvalUnread={};return}
+ const uid=user.id;
+ const {data,error}=await db.rpc('orbit_approval_counts');
+ if(error||user?.id!==uid||!adminApproved)return;
+ const rows=data||[], count=k=>rows.filter(x=>x.kind===k).reduce((s,x)=>s+Number(x.total),0);
+ const pending=count('applications'),reports=count('reports'),verification=count('verification');
+ approvalUnread=Object.fromEntries(rows.filter(x=>x.kind==='verification').map(x=>[x.applicant_id,Number(x.total)]));
+ unreadBadge($('adminButton'),pending+reports+verification);
+ $('approvalNoticeSummary').textContent=pending+' pending requests · '+reports+' unreviewed reports · '+verification+' unread verification messages';
+ $('reportCount').textContent=reports?'('+reports+' new)':'';
+ document.querySelectorAll('#adminApplicantList [data-applicant]').forEach(b=>unreadBadge(b,approvalUnread[b.dataset.applicant]));
+}
+async function refreshAdminReports(){
+ if(!db||!user||!adminApproved)return;
+ const uid=user.id;
+ const {data,error}=await db.from('reports').select('id,reporter_id,reported_id,reason,created_at,reviewed_at').order('reviewed_at',{ascending:true,nullsFirst:true}).order('created_at',{ascending:false}).limit(100);
+ if(user?.id!==uid||!adminApproved)return;
+ const box=$('adminReportList');box.replaceChildren();
+ if(error){box.textContent='Unable to load reports: '+error.message;return}
+ if(!data?.length){box.textContent='No reports submitted.';return}
+ for(const report of data){
+  const card=document.createElement('article');card.style.cssText='padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;overflow-wrap:anywhere';
+  const label=document.createElement('strong');const name=id=>memberRoster.find(p=>p.id===id)?.nickname||id;
+  label.textContent=(report.reviewed_at?'Reviewed':'New report')+' · '+name(report.reported_id);
+  const meta=document.createElement('p');meta.textContent='From '+name(report.reporter_id)+' · '+new Date(report.created_at).toLocaleString();
+  const reason=document.createElement('p');reason.textContent=report.reason||'No reason supplied';card.append(label,meta,reason);
+  if(!report.reviewed_at){const button=document.createElement('button');button.type='button';button.className='approval-btn secondary';button.textContent='Mark reviewed';button.onclick=async()=>{button.disabled=true;const {data,error}=await db.from('reports').update({reviewed_at:new Date().toISOString()}).eq('id',report.id).select('id');if(error||!data?.length){button.disabled=false;alert(error?.message||'Report could not be updated');return}await refreshAdminReports();await refreshApprovalNotifications()};card.append(button)}
+  box.append(card);
+ }
 }
 async function adminRefresh(){
  if(!adminApproved||!db)return;
@@ -682,11 +721,13 @@ async function adminRefresh(){
  if(!rows.length){list.textContent='No signup requests yet.';return}
  rows.forEach(a=>{
   const b=document.createElement('button');b.className='admin-applicant'+(reviewApplicant===a.user_id?' selected':'');
+  b.dataset.applicant=a.user_id;
   b.textContent=a.first_name+' '+a.last_name+' · '+a.status;
   const detail=document.createElement('span');detail.textContent=a.nickname+' · '+a.school_email;b.append(detail);
   b.onclick=async()=>{reviewApplicant=a.user_id;safeText('adminSelectedTitle',a.first_name+' '+a.last_name+' · '+a.status);safeText('adminSelectedEmail',a.school_email+' · '+a.nickname);await showVerificationChat('adminMessages',a.user_id);adminRefresh()};
-  list.append(b);
+  unreadBadge(b,approvalUnread[a.user_id]);list.append(b);
  });
+ await refreshApprovalNotifications();
 }
 $('submitApplication').onclick=async()=>{
  if(!user||!db||approvalBusy)return;
@@ -702,7 +743,7 @@ $('applicantSend').onclick=()=>sendVerification(user?.id,$('applicantMessageText
 $('approvalRefresh').onclick=()=>authUI();
 $('approvalSignout').onclick=()=>db?.auth.signOut();
 $('banLogout').onclick=()=>db?.auth.signOut();
-$('adminButton').onclick=async()=>{if(!adminApproved)return;$('adminPanel').hidden=false;reviewApplicant=null;safeText('adminSelectedTitle','Select an applicant');safeText('adminSelectedEmail','');$('adminMessages').replaceChildren();await adminRefresh();await refreshModeratorsAdmin();await refreshBansAdmin()};
+$('adminButton').onclick=async()=>{if(!adminApproved)return;$('adminPanel').hidden=false;reviewApplicant=null;safeText('adminSelectedTitle','Select an applicant');safeText('adminSelectedEmail','');$('adminMessages').replaceChildren();await adminRefresh();await refreshModeratorsAdmin();await refreshBansAdmin();await refreshAdminReports();await refreshApprovalNotifications()};
 $('adminClose').onclick=()=>{$('adminPanel').hidden=true};
 $('adminSend').onclick=()=>sendVerification(reviewApplicant,$('adminReply').value,'adminFeedback','adminReply');
 async function decideApplication(newStatus){
@@ -787,7 +828,7 @@ function syncGate(){
   $('approvalGate').hidden=!(db&&verified&&user&&!memberApproved&&!bannedAccount);
   $('banGate').hidden=!(db&&verified&&user&&bannedAccount);
   $('adminButton').classList.toggle('ready',isSignedIn&&adminApproved);
-  if(!isSignedIn)$('adminPanel').hidden=true;
+  if(!isSignedIn){$('adminPanel').hidden=true;unreadBadge($('adminButton'),0)}
   if(isSignedIn){
     $('profileName').textContent=(user.user_metadata?.nickname||'ORBIT + Player').slice(0,24);
   }
@@ -1316,7 +1357,7 @@ async function authUI(){
       await refreshMemberRail();await loadMessages();
       window.OrbitStudio?.updatePreview();
     });
-    await touchPresence();await refreshMemberRail();await reload();
+    await touchPresence();await refreshMemberRail();await reload();await refreshApprovalNotifications();
     if(lastPageUser!==user.id){lastPageUser=user.id;openHome()}
   }else{
     $('sessionStatus').textContent='Not signed in';
@@ -1378,10 +1419,11 @@ if(db){
       if(!document.hidden&&ticks%3===0)await touchPresence();
       await loadMessages();
       await refreshUnread();
+      await refreshApprovalNotifications();
       await window.OrbitSettings?.pollNotifications();
       if(ticks%4===0&&$('home').classList.contains('active'))await loadHomeAnnouncements();
       if(ticks%2===0)await refreshMemberRail();
-      if(adminApproved&&!$('adminPanel').hidden&&ticks%3===0){await adminRefresh();await refreshModeratorsAdmin();await refreshBansAdmin()}
+      if(adminApproved&&!$('adminPanel').hidden){if(reviewApplicant)await showVerificationChat('adminMessages',reviewApplicant);if(ticks%3===0){await adminRefresh();await refreshModeratorsAdmin();await refreshBansAdmin();await refreshAdminReports()}}
       ticks++;
     }catch(e){console.warn('Messaging refresh issue',e.message)}
   },8000);
