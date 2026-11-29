@@ -34,13 +34,18 @@
 <link rel="stylesheet" href="orbit-arcade.css">
 <link rel="stylesheet" href="orbit-arcade-v2.css">
 <link rel="stylesheet" href="orbit-chat-cleanup.css">
-<link rel="stylesheet" href="orbit-home-custom.css">
+<link rel="stylesheet" href="orbit-home-custom.css"><style>
+.gate-logo-lockup{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:0 auto 12px;font-size:clamp(28px,7vw,44px);font-weight:800;line-height:1;color:#c8d7ff}
+.gate-logo-lockup .gate-logo{width:min(230px,calc(100% - 38px));height:auto;max-height:90px;object-fit:contain;margin:0;flex:0 1 auto}
+.gate-logo-lockup>span{flex:none}
+.dm-main-directory .dm-member-row .memberAvatar{box-sizing:border-box;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;aspect-ratio:1/1;flex:0 0 34px!important;border-radius:50%!important;display:grid;place-items:center}
+.dm-main-directory .dm-member-row .memberAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+</style>
 </head>
 <body>
 <div id="authGate" role="region" aria-label="ORBIT + account sign-in">
   <section class="gate-card">
-    <img class="gate-logo" src="assets/orbit-logo-wide.png" alt="Orbit logo">
-    <h1 class="gate-brand">ORBIT <span>+</span></h1>
+    <h1 class="gate-logo-lockup" aria-label="ORBIT +"><img class="gate-logo" src="assets/orbit-logo-wide.png" alt=""><span aria-hidden="true">+</span></h1>
     <p class="gate-subtitle">STAY IN THE LOOP.</p>
     <div class="gate-switch" role="group" aria-label="Sign in or register">
       <button type="button" id="gateLoginTab" aria-pressed="true">Log in</button>
@@ -160,7 +165,8 @@
 <button type="button" id="sidebarBackdrop" class="mobile-sidebar-backdrop" aria-label="Close navigation menu" hidden></button>
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
-<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28</strong>
+<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28 (ET)</strong>
+Polished the sign-in logo into one ORBIT + lockup and corrected circular avatars in the Direct Messages directory.</article><article><strong>2026-11-28</strong>
 Direct Messages: replaced the dropdown with a grouped online/offline member directory, individual unread badges, and a back-to-members button.</article><article><strong>2026-11-28</strong>
 Messaging &amp; Updates: edit sent chat and direct messages, unread counters across devices, and update history.</article><article><strong>2026-11-27</strong>
 Add ORBIT + web app manifest using the original Orbit logo</article><article><strong>2026-11-27</strong>
